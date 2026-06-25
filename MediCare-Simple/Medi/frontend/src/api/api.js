@@ -1,11 +1,10 @@
 // src/api/api.js
 // ─────────────────────────────────────────────────────────────
 // All backend calls live here (one place = easy to maintain)
-// In the full project these are split: doctorApi.js, appointmentApi.js, etc.
-// Base URL uses Vite proxy → /api → http://localhost:4000/api
+// Base URL uses environment variables for dev and production
 // ─────────────────────────────────────────────────────────────
 
-const BASE = '/api'
+const BASE = import.meta.env.VITE_API_BASE_URL || '/api'
 
 // Generic fetch helper — handles JSON + errors in one place
 async function request(path, options = {}) {
