@@ -5,9 +5,12 @@
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+
+dotenv.config();
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 
 // ── Password Validation Helper 
 const isValidPassword = (password) => {
@@ -260,8 +263,9 @@ app.get('/api/stats', async (req, res) => {
 
 const startServer = async () => {
   try {
-    await mongoose.connect('mongodb://127.0.0.1:27017/medicare_simple');
-    console.log('✅ MongoDB Connected to medicare_simple');
+    const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/medicare_simple';
+    await mongoose.connect(mongoUri);
+    console.log('✅ MongoDB Connected');
 
     // Seed default accounts with stable credentials
     await User.findOneAndUpdate(
