@@ -1,0 +1,32 @@
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+
+# Local Vite files
+.vite/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+
+# Editor folders
+.vscode/
+
+# Coverage reports
+coverage/
+
+# Temporary files
+*.log
+
+# Temporary files
+*.log
